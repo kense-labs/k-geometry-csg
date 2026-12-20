@@ -1,4 +1,4 @@
-namespace core;
+namespace geometry_csg_core;
 
 import std;
 
