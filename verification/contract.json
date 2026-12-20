@@ -1,0 +1,8 @@
+{
+  "scope": "三维轴对齐实体 CSG 布尔运算（并集/交集/差集），基于容斥原理精确计算组合体积，拒绝非法操作码或退化零体积实体。",
+  "domain": "并/交/差/非法操作码与重叠/分离立方体共 24 组 CSG 布尔验证。",
+  "mutant": [
+    "    if op == 1 { return CsgResult { ok: true, rc: 0, volume: va + vb - vi }; }",
+    "    if op == 1 { return CsgResult { ok: true, rc: 0, volume: va + vb }; }"
+  ]
+}
