@@ -14,13 +14,13 @@ struct CsgResult {
     volume: i64  = 0,
 }
 
-fn csg_diagnostic(rc: i64) -> const u8[:] {
+inline fn csg_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "degenerate_solid_box"; }
     return "unknown_csg_boolean_op";
 }
 
-fn combine_solids(a: Box3&, b: Box3&, op: i64) -> CsgResult {
+inline fn combine_solids(a: Box3&, b: Box3&, op: i64) -> CsgResult {
     let va = geometry_csg_core::box_vol(a.x0, a.y0, a.z0, a.x1, a.y1, a.z1);
     let vb = geometry_csg_core::box_vol(b.x0, b.y0, b.z0, b.x1, b.y1, b.z1);
     if va <= 0 || vb <= 0 {
